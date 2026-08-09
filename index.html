@@ -672,7 +672,7 @@
 
   <script>
     const COLORS = ["#ff4d7a", "#ffc94a", "#6ecbff", "#5eefc2", "#ff8fab", "#e8a317", "#c77dff", "#ff6b35"];
-    const YT_VIDEO_ID = "WjuluaIsOiE";
+    const YT_VIDEO_ID = "CI6dnkoHXgk";
     let ytPlayer = null;
     let musicOn = false;
 
@@ -704,6 +704,16 @@
           rel: 0,
           loop: 1,
           playlist: YT_VIDEO_ID,
+          start: 0,
+        },
+        events: {
+          onStateChange: (e) => {
+            // إعادة تشغيل الأغنية كاملة عند الانتهاء
+            if (e.data === YT.PlayerState.ENDED && musicOn) {
+              ytPlayer.seekTo(0);
+              ytPlayer.playVideo();
+            }
+          },
         },
       });
     }
@@ -711,18 +721,18 @@
 
     function playMusic() {
       if (!ytPlayer || typeof ytPlayer.playVideo !== "function") {
-        // إنشاء سريع إذا الـ API ما جاهز
         const host = document.getElementById("ytHost");
         if (!host.querySelector("iframe")) {
           host.innerHTML =
-            `<iframe src="https://www.youtube.com/embed/${YT_VIDEO_ID}?autoplay=1&loop=1&playlist=${YT_VIDEO_ID}&controls=0&playsinline=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="birthday song"></iframe>`;
+            `<iframe src="https://www.youtube.com/embed/${YT_VIDEO_ID}?autoplay=1&loop=1&playlist=${YT_VIDEO_ID}&start=0&controls=0&playsinline=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="birthday song"></iframe>`;
         }
         musicOn = true;
         updateMusicBtn();
         return;
       }
       ytPlayer.unMute();
-      ytPlayer.setVolume(90);
+      ytPlayer.setVolume(100);
+      ytPlayer.seekTo(0);
       ytPlayer.playVideo();
       musicOn = true;
       updateMusicBtn();
