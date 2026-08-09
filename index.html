@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>عيد ميلاد سعيد — ندون أم كرار | من عباس</title>
+  <meta property="og:title" content="عيد ميلاد سعيد يا ندون أم كرار 🎂" />
+  <meta property="og:description" content="هدية مصمّمة بحب من أخوكِ المبرمج عباس — الجميع يهدي لكِ كيكة أما أنا أصمّمها لكِ" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose: #ff4d7a;
+      --rose-deep: #e01e55;
+      --gold: #ffc94a;
+      --gold-deep: #e8a317;
+      --ink: #2b1420;
+      --soft: #8a5a6a;
+      --mint: #5eefc2;
+      --sky: #6ecbff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      padding: 0.75rem;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 15%, rgba(255, 77, 122, 0.35), transparent 55%),
+        radial-gradient(ellipse 70% 55% at 95% 10%, rgba(255, 201, 74, 0.4), transparent 50%),
+        radial-gradient(ellipse 55% 45% at 50% 100%, rgba(110, 203, 255, 0.28), transparent 55%),
+        radial-gradient(ellipse 40% 35% at 70% 60%, rgba(94, 239, 194, 0.18), transparent 50%),
+        linear-gradient(155deg, #fff3f7 0%, #ffe0ea 40%, #fff5d9 100%);
+    }
+
+    .sky, .spark-layer, .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .sky { z-index: 0; }
+    .spark-layer { z-index: 2; }
+    .confetti-layer { z-index: 60; }
+
+    .balloon {
+      position: absolute;
+      bottom: -18vh;
+      width: 34px;
+      height: 44px;
+      border-radius: 50% 50% 48% 48%;
+      animation: rise linear infinite;
+      opacity: 0.85;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 1.5px;
+      height: 42px;
+      background: rgba(43, 20, 32, 0.25);
+      transform: translateX(-50%);
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(-3deg); opacity: 0; }
+      12% { opacity: 0.85; }
+      100% { transform: translateY(-120vh) rotate(6deg); opacity: 0; }
+    }
+
+    .spark {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--gold);
+      animation: sparkle 2s ease-in-out infinite;
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    .panel {
+      position: relative;
+      z-index: 3;
+      width: min(390px, 100%);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: popIn 0.75s cubic-bezier(.2,.9,.3,1.2) both;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(28px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255, 77, 122, 0.35);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+      backdrop-filter: blur(8px);
+      animation: pulseBadge 2s ease-in-out infinite;
+    }
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,77,122,0.35); }
+      50% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(255,77,122,0); }
+    }
+
+    .sparkles {
+      font-size: 1.25rem;
+      letter-spacing: 0.2rem;
+      animation: twinkle 2s ease-in-out infinite;
+      margin-bottom: 0.15rem;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.5; transform: scale(0.95) rotate(-2deg); }
+      50% { opacity: 1; transform: scale(1.12) rotate(2deg); }
+    }
+
+    .brand {
+      font-family: "Amiri", serif;
+      font-size: clamp(2.1rem, 9vw, 3rem);
+      line-height: 1.15;
+      background: linear-gradient(120deg, var(--rose-deep), var(--rose) 40%, var(--gold-deep) 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 12px rgba(224, 30, 85, 0.25));
+      animation: brandGlow 3s ease-in-out infinite;
+    }
+    @keyframes brandGlow {
+      0%, 100% { filter: drop-shadow(0 2px 10px rgba(224, 30, 85, 0.2)); }
+      50% { filter: drop-shadow(0 4px 22px rgba(255, 201, 74, 0.45)); }
+    }
+
+    .headline {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-top: 0.35rem;
+      line-height: 1.5;
+      background: linear-gradient(90deg, var(--ink), var(--rose-deep));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .from-brother {
+      margin-top: 0.35rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--soft);
+    }
+    .from-brother strong {
+      color: var(--rose-deep);
+      font-size: 1.05rem;
+    }
+
+    .phrase {
+      font-family: "Amiri", serif;
+      font-size: 1.2rem;
+      line-height: 1.55;
+      margin: 0.55rem 0 0.35rem;
+      max-width: 17ch;
+    }
+    .phrase .accent {
+      display: block;
+      color: var(--rose-deep);
+      margin-top: 0.15rem;
+      animation: accentPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes accentPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      width: 100%;
+      margin-top: 0.55rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 999px;
+      width: 100%;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+      transform: translateX(120%);
+      transition: transform 0.55s ease;
+    }
+    .btn:hover::after { transform: translateX(-120%); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(224, 30, 85, 0.4);
+      animation: btnPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 10px 28px rgba(224, 30, 85, 0.35); }
+      50% { box-shadow: 0 12px 36px rgba(224, 30, 85, 0.55); }
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: var(--ink);
+      box-shadow: 0 10px 28px rgba(232, 163, 23, 0.38);
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #7ef0c8, #2ecf9a);
+      color: #0d3d2e;
+      box-shadow: 0 10px 28px rgba(46, 207, 154, 0.35);
+    }
+
+    .btn-sky {
+      background: linear-gradient(135deg, #8ad7ff, #3aa8ef);
+      color: #062a40;
+      box-shadow: 0 10px 28px rgba(58, 168, 239, 0.35);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--rose-deep);
+      border: 1.5px solid rgba(255, 77, 122, 0.4);
+      backdrop-filter: blur(8px);
+    }
+
+    .view { width: 100%; }
+    .view-hidden { display: none; }
+
+    .wish {
+      font-family: "Amiri", serif;
+      font-size: 1.35rem;
+      color: var(--rose-deep);
+      margin-bottom: 0.2rem;
+      animation: brandGlow 2.5s ease-in-out infinite;
+    }
+
+    .dev-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--soft);
+      margin-bottom: 0.35rem;
+    }
+    .dev-tag span {
+      color: var(--rose-deep);
+      font-weight: 900;
+    }
+
+    .cake-scene {
+      position: relative;
+      width: 230px;
+      height: 240px;
+      margin: 0.2rem auto 0.4rem;
+    }
+
+    .plate {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      height: 16px;
+      background: linear-gradient(180deg, #f8ead4, #e6cfae);
+      border-radius: 50%;
+      box-shadow: 0 6px 0 #d4b896, 0 12px 20px rgba(43, 20, 32, 0.14);
+    }
+
+    .cake {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 160px;
+      cursor: pointer;
+      animation: cakeBounce 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 8px 14px rgba(224, 30, 85, 0.25));
+    }
+    @keyframes cakeBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0) rotate(-0.5deg); }
+      50% { transform: translateX(-50%) translateY(-8px) rotate(0.5deg); }
+    }
+
+    .tier {
+      position: relative;
+      margin: 0 auto;
+      border-radius: 9px 9px 6px 6px;
+    }
+    .tier-bottom {
+      width: 160px; height: 54px;
+      background: linear-gradient(180deg, #ff9fbd, #ff5f8d);
+    }
+    .tier-mid {
+      width: 118px; height: 44px;
+      background: linear-gradient(180deg, #ffe4a0, #ffc94a);
+      margin-top: -3px;
+    }
+    .tier-top {
+      width: 80px; height: 38px;
+      background: linear-gradient(180deg, #ffd4e2, #ff8fb3);
+      margin-top: -3px;
+    }
+
+    .frosting {
+      position: absolute;
+      top: -8px; left: 0; right: 0;
+      height: 14px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+    }
+    .drip {
+      width: 12px; height: 14px;
+      border-radius: 0 0 8px 8px;
+      background: #fff;
+    }
+
+    .cherry {
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      width: 13px; height: 13px;
+      background: radial-gradient(circle at 35% 35%, #ff7a88, #c91028);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(201, 16, 40, 0.45);
+    }
+
+    .candles {
+      position: absolute;
+      top: -30px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 11px;
+      z-index: 2;
+    }
+    .candle {
+      width: 7px; height: 28px;
+      border-radius: 2px;
+      position: relative;
+      background: linear-gradient(90deg, #fff, #ffe0ea 40%, #ffb3c9);
+    }
+    .candle:nth-child(2) {
+      background: linear-gradient(90deg, #fff, #fff1c2 40%, #ffd56a);
+      height: 32px; margin-top: -4px;
+    }
+    .candle:nth-child(3) {
+      background: linear-gradient(90deg, #fff, #d4f4ff 40%, #7ed7ff);
+    }
+    .candle:nth-child(4) {
+      background: linear-gradient(90deg, #fff, #d8ffe8 40%, #7ef0c8);
+      height: 26px;
+    }
+    .candle:nth-child(5) {
+      background: linear-gradient(90deg, #fff, #ffe0ea 40%, #ff9fbd);
+      height: 30px; margin-top: -2px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -14px; left: 50%;
+      width: 9px; height: 14px;
+      margin-left: -4.5px;
+      background: radial-gradient(ellipse at bottom, #fff8b0 10%, #ffb347 45%, #ff5a2e 80%);
+      border-radius: 50% 50% 40% 40%;
+      animation: flicker 0.3s ease-in-out infinite alternate;
+      transform-origin: center bottom;
+      box-shadow: 0 0 14px rgba(255, 160, 50, 0.85);
+    }
+    .flame.out {
+      animation: none;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    @keyframes flicker {
+      from { transform: scaleY(1) rotate(-3deg); }
+      to { transform: scaleY(1.18) rotate(4deg); }
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--soft);
+      margin-bottom: 0.3rem;
+      font-weight: 700;
+    }
+
+    .credit {
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      color: var(--soft);
+      line-height: 1.55;
+      max-width: 28ch;
+    }
+    .credit strong {
+      color: var(--rose-deep);
+      font-weight: 900;
+    }
+    .credit .code {
+      display: inline-block;
+      margin-top: 0.15rem;
+      font-family: "Cairo", sans-serif;
+      background: rgba(43, 20, 32, 0.08);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .confetti {
+      position: absolute;
+      top: -12px;
+      width: 8px; height: 12px;
+      border-radius: 2px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0.85; }
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.1rem;
+      transform: translateX(-50%) translateY(140%);
+      z-index: 70;
+      background: linear-gradient(135deg, #2b1420, #5a2040);
+      color: #fff;
+      padding: 0.85rem 1.15rem;
+      border-radius: 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      max-width: min(350px, 92vw);
+      text-align: center;
+      line-height: 1.55;
+      transition: transform 0.4s cubic-bezier(.2,.9,.3,1.1);
+      box-shadow: 0 12px 30px rgba(43, 20, 32, 0.35);
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 55;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 1.2rem;
+      animation: heartUp linear forwards;
+      opacity: 0.9;
+    }
+    @keyframes heartUp {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+
+    .firework {
+      position: absolute;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      animation: boom 0.9s ease-out forwards;
+    }
+    @keyframes boom {
+      0% { transform: translate(0,0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <div class="spark-layer" id="sparks" aria-hidden="true"></div>
+  <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <main class="panel">
+    <div class="view" id="homeView">
+      <div class="badge">🎂 عيد ميلاد خاص</div>
+      <div class="sparkles" aria-hidden="true">✨ 🎈 🎁 ✨</div>
+      <h1 class="brand">ندون أم كرار</h1>
+      <p class="headline">كل عام وأنتِ أجمل فرحة في حياتنا</p>
+      <p class="from-brother">من أخوكِ <strong>عباس</strong> 👨‍💻</p>
+      <p class="phrase">
+        الجميع يهدي لكِ كيكة
+        <span class="accent">أما أنا… أصمّمها لكِ</span>
+      </p>
+      <div class="buttons">
+        <button type="button" class="btn btn-primary" id="btnReveal">اضغطي لتشوفي كيكتي 🎂</button>
+        <button type="button" class="btn btn-gold" id="btnParty">نفاخات وشموع واحتفال 🎉</button>
+        <button type="button" class="btn btn-mint" id="btnHearts">قلوب وفرحة 💕</button>
+        <button type="button" class="btn btn-sky" id="btnFireworks">ألعاب نارية 🎆</button>
+        <button type="button" class="btn btn-soft" id="btnWish">رسالة عباس لكِ 💌</button>
+      </div>
+      <p class="credit">
+        صمّم وبرمجة هذه الهدية
+        <br /><strong>عباس</strong> — أخوكِ المبرمج
+        <br /><span class="code">&lt;/ مطوّر الويب &gt;</span>
+      </p>
+    </div>
+
+    <div class="view view-hidden" id="cakeView">
+      <p class="wish">عيد ميلاد سعيد يا ندون أم كرار 🎂</p>
+      <p class="dev-tag">هدية برمجية من أخوكِ <span>عباس</span> 👨‍💻</p>
+      <div class="cake-scene">
+        <div class="cake" id="cake" title="اضغطي لإطفاء الشموع">
+          <div class="candles">
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+          </div>
+          <div class="tier tier-top">
+            <div class="frosting">
+              <span class="drip"></span><span class="drip"></span><span class="drip"></span>
+            </div>
+            <span class="cherry"></span>
+          </div>
+          <div class="tier tier-mid">
+            <div class="frosting">
+              <span class="drip"></span><span class="drip"></span><span class="drip"></span><span class="drip"></span>
+            </div>
+          </div>
+          <div class="tier tier-bottom">
+            <div class="frosting">
+              <span class="drip"></span><span class="drip"></span><span class="drip"></span><span class="drip"></span><span class="drip"></span>
+            </div>
+          </div>
+        </div>
+        <div class="plate"></div>
+      </div>
+      <p class="hint">اضغطي على الكيكة… واطفئي الشموع ✨</p>
+      <div class="buttons">
+        <button type="button" class="btn btn-gold" id="btnConfetti">رشّي نفاخات وشموع 🎊</button>
+        <button type="button" class="btn btn-mint" id="btnRelight">أشعلي الشموع من جديد 🕯️</button>
+        <button type="button" class="btn btn-sky" id="btnFireworks2">ألعاب نارية 🎆</button>
+        <button type="button" class="btn btn-primary" id="btnBack">رجوع ↩️</button>
+      </div>
+      <p class="credit">
+        كُتبت هذه الصفحة كوداً بحب<br />
+        بواسطة المبرمج <strong>عباس</strong>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const COLORS = ["#ff4d7a", "#ffc94a", "#6ecbff", "#5eefc2", "#ff8fab", "#e8a317", "#c77dff", "#ff6b35"];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 4800);
+    }
+
+    function spawnBalloons(count = 8) {
+      const sky = document.getElementById("sky");
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        b.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+        b.style.left = Math.random() * 92 + "%";
+        b.style.width = 28 + Math.random() * 22 + "px";
+        b.style.height = 38 + Math.random() * 24 + "px";
+        b.style.animationDuration = 6 + Math.random() * 6 + "s";
+        b.style.animationDelay = Math.random() * 1 + "s";
+        sky.appendChild(b);
+        setTimeout(() => b.remove(), 13000);
+      }
+    }
+
+    function burstConfetti(amount = 90) {
+      const layer = document.getElementById("confetti");
+      for (let i = 0; i < amount; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "%";
+        c.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+        c.style.width = 5 + Math.random() * 8 + "px";
+        c.style.height = 7 + Math.random() * 12 + "px";
+        c.style.borderRadius = Math.random() > 0.45 ? "50%" : "2px";
+        c.style.animationDuration = 1.8 + Math.random() * 2.4 + "s";
+        c.style.animationDelay = Math.random() * 0.25 + "s";
+        layer.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+      }
+    }
+
+    function spawnHearts(count = 18) {
+      const layer = document.getElementById("hearts");
+      const icons = ["💕", "💗", "💖", "✨", "🌸"];
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = icons[Math.floor(Math.random() * icons.length)];
+        h.style.left = Math.random() * 92 + "%";
+        h.style.fontSize = 0.9 + Math.random() * 1.1 + "rem";
+        h.style.animationDuration = 3 + Math.random() * 2.5 + "s";
+        h.style.animationDelay = Math.random() * 0.4 + "s";
+        layer.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+      }
+    }
+
+    function fireworks(bursts = 5) {
+      const layer = document.getElementById("confetti");
+      for (let b = 0; b < bursts; b++) {
+        const cx = 15 + Math.random() * 70;
+        const cy = 15 + Math.random() * 40;
+        const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        for (let i = 0; i < 18; i++) {
+          const f = document.createElement("div");
+          f.className = "firework";
+          const angle = (Math.PI * 2 * i) / 18;
+          const dist = 40 + Math.random() * 70;
+          f.style.left = cx + "%";
+          f.style.top = cy + "%";
+          f.style.background = color;
+          f.style.boxShadow = `0 0 8px ${color}`;
+          f.style.setProperty("--x", Math.cos(angle) * dist + "px");
+          f.style.setProperty("--y", Math.sin(angle) * dist + "px");
+          f.style.animationDelay = b * 0.12 + "s";
+          layer.appendChild(f);
+          setTimeout(() => f.remove(), 1400);
+        }
+      }
+    }
+
+    function placeSparks() {
+      const layer = document.getElementById("sparks");
+      for (let i = 0; i < 18; i++) {
+        const s = document.createElement("div");
+        s.className = "spark";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.top = Math.random() * 100 + "%";
+        s.style.animationDelay = Math.random() * 2 + "s";
+        s.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+        s.style.boxShadow = `0 0 10px ${s.style.background}`;
+        layer.appendChild(s);
+      }
+    }
+
+    function bigParty() {
+      burstConfetti(110);
+      spawnBalloons(14);
+      spawnHearts(12);
+      fireworks(6);
+    }
+
+    function showCake() {
+      document.getElementById("homeView").classList.add("view-hidden");
+      document.getElementById("cakeView").classList.remove("view-hidden");
+      bigParty();
+      showToast("كيكة صمّمها أخوكِ عباس خصيصاً لكِ 🎂👨‍💻");
+    }
+
+    function showHome() {
+      document.getElementById("cakeView").classList.add("view-hidden");
+      document.getElementById("homeView").classList.remove("view-hidden");
+    }
+
+    placeSparks();
+    spawnBalloons(10);
+    setInterval(() => spawnBalloons(3), 4200);
+    setTimeout(bigParty, 700);
+
+    document.getElementById("btnReveal").addEventListener("click", showCake);
+    document.getElementById("btnBack").addEventListener("click", showHome);
+
+    document.getElementById("btnParty").addEventListener("click", () => {
+      bigParty();
+      showToast("نفاخات وشموع وفرحة… كلشي لإلكِ يا ندون 🎈🕯️");
+    });
+
+    document.getElementById("btnHearts").addEventListener("click", () => {
+      spawnHearts(28);
+      burstConfetti(40);
+      showToast("قلوب عباس وأهلك كلهم معاج 💕");
+    });
+
+    document.getElementById("btnFireworks").addEventListener("click", () => {
+      fireworks(8);
+      burstConfetti(50);
+    });
+    document.getElementById("btnFireworks2").addEventListener("click", () => {
+      fireworks(8);
+      spawnBalloons(8);
+    });
+
+    document.getElementById("btnWish").addEventListener("click", () => {
+      spawnHearts(20);
+      showToast("يا ندون أم كرار… أنا أخوكِ عباس، ربّي يخليچ ويخلي كرار، ويفرحچ بكل لحظة، ويجعل أيامچ ورد وسعادة 💕🎂");
+    });
+
+    document.getElementById("btnConfetti").addEventListener("click", () => {
+      bigParty();
+      showToast("نفاخات وشموع من عباس لإلكِ 🎊");
+    });
+
+    document.getElementById("btnRelight").addEventListener("click", () => {
+      document.querySelectorAll(".flame").forEach((f) => f.classList.remove("out"));
+      showToast("الشموع مشتعلة من جديد ✨");
+    });
+
+    document.getElementById("cake").addEventListener("click", () => {
+      document.querySelectorAll(".flame").forEach((f) => f.classList.add("out"));
+      bigParty();
+      showToast("انطفت الشموع… سنة حلوة يا ندون من أخوكِ عباس ✨👨‍💻");
+    });
+  </script>
+</body>
+</html>
