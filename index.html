@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <title>عيد ميلاد سعيد — ندون أم كرار | من عباس</title>
   <meta property="og:title" content="عيد ميلاد سعيد يا ندون أم كرار 🎂" />
-  <meta property="og:description" content="هدية مصمّمة بحب من أخوكِ المبرمج عباس — الجميع يهدي لكِ كيكة أما أنا أصمّمها لكِ" />
+  <meta property="og:description" content="تأخّرت بالتهنئة… بس الهدية من القلب — من أخوكِ المبرمج عباس" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet" />
@@ -508,6 +508,76 @@
       0% { transform: translate(0,0) scale(1); opacity: 1; }
       100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
     }
+
+    .yt-hide {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      left: -9999px;
+      bottom: 0;
+      z-index: -1;
+    }
+
+    .music-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      background:
+        radial-gradient(ellipse 70% 55% at 20% 20%, rgba(255, 77, 122, 0.45), transparent 55%),
+        radial-gradient(ellipse 60% 50% at 85% 15%, rgba(255, 201, 74, 0.4), transparent 50%),
+        rgba(43, 20, 32, 0.55);
+      backdrop-filter: blur(10px);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .music-gate.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .gate-box {
+      text-align: center;
+      max-width: 320px;
+      color: #fff;
+      animation: popIn 0.7s ease both;
+    }
+    .gate-box h2 {
+      font-family: "Amiri", serif;
+      font-size: 1.7rem;
+      margin-bottom: 0.4rem;
+    }
+    .gate-box p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      margin-bottom: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .music-fab {
+      position: fixed;
+      left: 1rem;
+      bottom: 1rem;
+      z-index: 80;
+      width: 52px;
+      height: 52px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(224, 30, 85, 0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: btnPulse 2.8s ease-in-out infinite;
+    }
+    .music-fab.show { display: flex; }
+    .music-fab.muted { filter: grayscale(0.4); opacity: 0.85; }
   </style>
 </head>
 <body>
@@ -517,16 +587,29 @@
   <div class="hearts" id="hearts" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status"></div>
 
+  <!-- أغنية اليوتيوب -->
+  <div id="ytHost" class="yt-hide"></div>
+
+  <div class="music-gate" id="musicGate">
+    <div class="gate-box">
+      <h2>ندون أم كرار 🎂</h2>
+      <p>اضغطي لفتح هديتك مع الأغنية<br />من أخوكِ عباس 👨‍💻🎵</p>
+      <button type="button" class="btn btn-primary" id="btnStartMusic" style="width:100%">شغّلي الأغنية وافتحي الهدية 🎶</button>
+    </div>
+  </div>
+
+  <button type="button" class="music-fab" id="btnToggleMusic" title="تشغيل / إيقاف الأغنية" aria-label="تشغيل أو إيقاف الأغنية">🔊</button>
+
   <main class="panel">
     <div class="view" id="homeView">
-      <div class="badge">🎂 عيد ميلاد خاص</div>
+      <div class="badge">🎂 تأخّرت… بس من القلب</div>
       <div class="sparkles" aria-hidden="true">✨ 🎈 🎁 ✨</div>
       <h1 class="brand">ندون أم كرار</h1>
       <p class="headline">كل عام وأنتِ أجمل فرحة في حياتنا</p>
       <p class="from-brother">من أخوكِ <strong>عباس</strong> 👨‍💻</p>
       <p class="phrase">
-        الجميع يهدي لكِ كيكة
-        <span class="accent">أما أنا… أصمّمها لكِ</span>
+        تأخّرت بالتهنئة… وما نسيتكِ
+        <span class="accent">الجميع يهدي لكِ كيكة أما أنا أصمّمها لكِ</span>
       </p>
       <div class="buttons">
         <button type="button" class="btn btn-primary" id="btnReveal">اضغطي لتشوفي كيكتي 🎂</button>
@@ -589,6 +672,9 @@
 
   <script>
     const COLORS = ["#ff4d7a", "#ffc94a", "#6ecbff", "#5eefc2", "#ff8fab", "#e8a317", "#c77dff", "#ff6b35"];
+    const YT_VIDEO_ID = "WjuluaIsOiE";
+    let ytPlayer = null;
+    let musicOn = false;
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -596,6 +682,72 @@
       t.classList.add("show");
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(() => t.classList.remove("show"), 4800);
+    }
+
+    // YouTube IFrame API
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player("ytHost", {
+        height: "1",
+        width: "1",
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0,
+          loop: 1,
+          playlist: YT_VIDEO_ID,
+        },
+      });
+    }
+    window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+
+    function playMusic() {
+      if (!ytPlayer || typeof ytPlayer.playVideo !== "function") {
+        // إنشاء سريع إذا الـ API ما جاهز
+        const host = document.getElementById("ytHost");
+        if (!host.querySelector("iframe")) {
+          host.innerHTML =
+            `<iframe src="https://www.youtube.com/embed/${YT_VIDEO_ID}?autoplay=1&loop=1&playlist=${YT_VIDEO_ID}&controls=0&playsinline=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen title="birthday song"></iframe>`;
+        }
+        musicOn = true;
+        updateMusicBtn();
+        return;
+      }
+      ytPlayer.unMute();
+      ytPlayer.setVolume(90);
+      ytPlayer.playVideo();
+      musicOn = true;
+      updateMusicBtn();
+    }
+
+    function pauseMusic() {
+      if (ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+        ytPlayer.pauseVideo();
+      }
+      musicOn = false;
+      updateMusicBtn();
+    }
+
+    function updateMusicBtn() {
+      const btn = document.getElementById("btnToggleMusic");
+      btn.textContent = musicOn ? "🔊" : "🔇";
+      btn.classList.toggle("muted", !musicOn);
+    }
+
+    function openGiftWithMusic() {
+      playMusic();
+      document.getElementById("musicGate").classList.add("hide");
+      document.getElementById("btnToggleMusic").classList.add("show");
+      bigParty();
+      showToast("الأغنية شغّالة… هدية من عباس لكِ 🎵💕");
     }
 
     function spawnBalloons(count = 8) {
@@ -707,7 +859,12 @@
     placeSparks();
     spawnBalloons(10);
     setInterval(() => spawnBalloons(3), 4200);
-    setTimeout(bigParty, 700);
+
+    document.getElementById("btnStartMusic").addEventListener("click", openGiftWithMusic);
+    document.getElementById("btnToggleMusic").addEventListener("click", () => {
+      if (musicOn) pauseMusic();
+      else playMusic();
+    });
 
     document.getElementById("btnReveal").addEventListener("click", showCake);
     document.getElementById("btnBack").addEventListener("click", showHome);
